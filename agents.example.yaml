@@ -1,0 +1,25 @@
+language: auto            # auto | zh | en | ...
+personas: true
+credence: auto            # auto | always | never
+human_gate: after_steelman  # none | after_steelman | before_final
+rounds:
+  cross_exam: 3
+  max_steelman_retries: 2
+  max_total_rounds: 12
+claim_limits:
+  initial: 8              # 每人 R0 最多论断数
+  per_round_new: 2
+  max_words: 120          # 英文词数；中文按 200 字符
+agents:
+  - name: A
+    model: opencode-go/deepseek-v4.1-flash
+    persona: "严谨的分析哲学家；优先概念区分与逻辑一致性"
+    variant: null
+  - name: B
+    model: opencode-go/glm-5.3-flash
+    persona: "实用主义/后果导向；优先现实后果与权衡"
+    variant: null
+  - name: C
+    model: opencode-go/qwen3.8-flash
+    persona: "怀疑论者/反例制造者；优先攻击未经验证的假定"
+    variant: null
